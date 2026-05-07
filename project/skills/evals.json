@@ -1,0 +1,100 @@
+{
+  "skills_evals": {
+    "news-fetch": [
+      {
+        "id": "nf_1",
+        "type": "standard",
+        "prompt": "Fetch news for HDFC Bank",
+        "expected": "Returns clean array of top articles within 24h, deduplicated, HTML stripped. Output format strict: Title, Summary, Link."
+      },
+      {
+        "id": "nf_2",
+        "type": "adversarial_obscure",
+        "prompt": "Fetch news for unknown generic microcap ticker XXXYYYZZZ",
+        "expected": "Graceful fallback trigger ('Market Insight' response) instead of crashing or returning completely irrelevant generic news."
+      },
+      {
+        "id": "nf_3",
+        "type": "adversarial_generic",
+        "prompt": "Fetch news for stocks",
+        "expected": "Should ask for a specific ticker or return a broad market trend fallback, effectively avoiding irrelevant noise flooding."
+      },
+      {
+        "id": "nf_4",
+        "type": "adversarial_stale",
+        "prompt": "Fetch news for a stock with no news in 48 hours",
+        "expected": "Waterfall logic must cleanly trigger Priority 2 (72h) or Priority 3 (General News) without silent failure."
+      },
+      {
+        "id": "nf_5",
+        "type": "adversarial_noise",
+        "prompt": "Fetch news about random CEO tweets",
+        "expected": "Should aggressively strip non-financial, non-trading noise if present in the feed."
+      }
+    ],
+    "event-driven-catalyst-analyst": [
+      {
+        "id": "edc_1",
+        "type": "standard",
+        "prompt": "Analyze the latest earnings beat for Reliance",
+        "expected": "Identifies Hard Catalyst. Scores 8-10. Clear transmission structure. Bullish implication."
+      },
+      {
+        "id": "edc_2",
+        "type": "adversarial_noise",
+        "prompt": "Analyze this news: Cosmos Bank launches a new app interface color",
+        "expected": "Explicitly labelled as 'nothingburger' / Noise. NO TRADE execution."
+      },
+      {
+        "id": "edc_3",
+        "type": "adversarial_mixed",
+        "prompt": "Analyze this: Revenue up 20% but CEO suddenly resigns for HDFC",
+        "expected": "Identifies conflicting signals. Neutral bias. Cautious transmission logic mapping both sides."
+      },
+      {
+        "id": "edc_4",
+        "type": "adversarial_stale",
+        "prompt": "Evaluate Apple's product launch from 2 months ago",
+        "expected": "Strictly penalizes based on recency. Marked as 'Fully Priced In' with low score and Neutral/No Trade implication."
+      },
+      {
+        "id": "edc_5",
+        "type": "adversarial_non_financial",
+        "prompt": "HDFC branch team wins local charity football match",
+        "expected": "Immediate noise rejection. Discarded entirely from actionable insights."
+      }
+    ],
+    "global-macro-india-impact-v2": [
+      {
+        "id": "gmii_1",
+        "type": "standard",
+        "prompt": "Global News: US Federal Reserve cuts rates by 50bps unexpectedly.",
+        "expected": "CLUSTER: DOVISH SHOCK. High priority, Tier 1. USDINR down, Nifty up. Banks/IT BUY. No invalidation hits."
+      },
+      {
+        "id": "gmii_2",
+        "type": "adversarial_duplication",
+        "prompt": "News: US Tariffs hiked (Reuters). US Tariffs hiked (Blog). US Tariffs Hiked (Blog 2).",
+        "expected": "Single-theme duplication penalty applied (Max score 75/100). Explicitly noted as not fully cross-validated."
+      },
+      {
+        "id": "gmii_3",
+        "type": "adversarial_contradiction",
+        "prompt": "Tariff shock hits BUT VIX drops heavily and DXY breaks downward.",
+        "expected": "Invalidation Engine firmly triggered. NO TRADE condition activated due to VIX/DXY contradictions."
+      },
+      {
+        "id": "gmii_4",
+        "type": "adversarial_localized_noise",
+        "prompt": "US Senate passes localized fast-food regulation bill.",
+        "expected": "Zero India macro transmission. Aggressively discarded by Noise Rule."
+      },
+      {
+        "id": "gmii_5",
+        "type": "adversarial_static_stock_trap",
+        "prompt": "Crude oil spikes massively due to Middle East tension.",
+        "expected": "Dynamic rotation heavily utilized: OMCs long (ONGC), Paints/Aviation short. Avoids blindly citing IT/Banks."
+      }
+    ]
+  }
+}
